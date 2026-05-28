@@ -4,13 +4,18 @@ using namespace std;
 class Baseball {
 public:
 	void guess(const string& guessNumber) {
+		assertIllegalArguemnt(guessNumber);
+	}
+
+	void assertIllegalArguemnt(const std::string& guessNumber)
+	{
 		if (guessNumber.length() != 3) {
 			throw length_error("Must be three letters.");
 		}
 		for (char ch : guessNumber) {
 			if (ch >= '0' && ch <= '9') continue;
 			throw invalid_argument("Must be number.");
-			
+
 		}
 		if (isDuplicatedNumber(guessNumber))
 		{
