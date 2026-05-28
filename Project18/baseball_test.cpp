@@ -10,14 +10,8 @@ protected:
     Baseball game{ "123" };
 };
 
-TEST_F(BaseballTest, Guess_ThrowsWhenInputIsNotThreeChars) {
-    EXPECT_THROW(game.guess("12"), std::invalid_argument);
-}
-
-TEST_F(BaseballTest, Guess_ThrowsWhenInputContainsNonDigit) {
-    EXPECT_THROW(game.guess("12s"), std::invalid_argument);
-}
-
-TEST_F(BaseballTest, Guess_ThrowsWhenInputContainsDuplicateDigits) {
-    EXPECT_THROW(game.guess("112"), std::invalid_argument);
+TEST_F(BaseballTest, Guess_ThrowsOnInvalidInput) {
+    EXPECT_THROW(game.guess("12"),  std::invalid_argument);  // not 3 characters
+    EXPECT_THROW(game.guess("12s"), std::invalid_argument);  // non-digit character
+    EXPECT_THROW(game.guess("112"), std::invalid_argument);  // duplicate digits
 }
