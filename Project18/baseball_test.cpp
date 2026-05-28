@@ -15,3 +15,11 @@ TEST_F(BaseballTest, Guess_ThrowsOnInvalidInput) {
     EXPECT_THROW(game.guess("12s"), std::invalid_argument);  // non-digit character
     EXPECT_THROW(game.guess("112"), std::invalid_argument);  // duplicate digits
 }
+
+// TODO: guess("123") -> { solved=true, strikes=3, balls=0 }
+TEST_F(BaseballTest, Guess_ReturnsSolvedWithThreeStrikes_WhenExactMatch) {
+    Result result = game.guess("123");
+    EXPECT_TRUE(result.solved);
+    EXPECT_EQ(3, result.strikes);
+    EXPECT_EQ(0, result.balls);
+}

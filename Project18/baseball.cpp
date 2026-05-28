@@ -3,14 +3,24 @@
 #include <set>
 using namespace std;
 
+struct Result {
+    bool solved;
+    int  strikes;
+    int  balls;
+};
+
 class Baseball {
 public:
     Baseball(string answer) : answer(answer) {}
 
-    void guess(string input) {
+    Result guess(string input) {
         validateLength(input);
         validateDigitsOnly(input);
         validateNoDuplicates(input);
+
+        int strikes = countStrikes(input);
+
+        return { strikes == 3, strikes, 0 };
     }
 
 private:
@@ -30,5 +40,13 @@ private:
     void validateNoDuplicates(const string& input) {
         if (set<char>(input.begin(), input.end()).size() != input.size())
             throw invalid_argument("Input must not contain duplicate digits.");
+    }
+
+    int countStrikes(const string& input) {
+        int count = 0;
+        for (int i = 0; i < 3; i++)
+            if (input[i] == answer[i])
+                count++;
+        return count;
     }
 };
