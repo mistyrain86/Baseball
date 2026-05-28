@@ -24,6 +24,7 @@ TEST(BaseballGame, TryGameTest) {
 TEST_F(BaseballFixture, ThrowExceptionWhenInvalidcase) {
 	assertIllegalArgument("12");	
 	assertIllegalArgument("12s");
+	assertIllegalArgument("121");
 }
 
 int main() {
