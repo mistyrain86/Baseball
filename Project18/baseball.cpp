@@ -19,8 +19,9 @@ public:
         validateNoDuplicates(input);
 
         int strikes = countStrikes(input);
+        int balls   = countBalls(input);
 
-        return { strikes == 3, strikes, 0 };
+        return { strikes == 3, strikes, balls };
     }
 
 private:
@@ -47,6 +48,17 @@ private:
         for (int i = 0; i < 3; i++)
             if (input[i] == answer[i])
                 count++;
+        return count;
+    }
+
+    int countBalls(const string& input) {
+        int count = 0;
+        for (int i = 0; i < 3; i++) {
+            if (input[i] == answer[i]) continue;  // skip strikes
+            for (int j = 0; j < 3; j++)
+                if (input[i] == answer[j])
+                    count++;
+        }
         return count;
     }
 };

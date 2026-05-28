@@ -18,6 +18,8 @@ TEST_F(BaseballTest, Guess_ThrowsOnInvalidInput) {
 
 // TODO: guess("123") -> { solved=true,  strikes=3, balls=0 }
 // TODO: guess("129") -> { solved=false, strikes=2, balls=0 }
+// TODO: guess("240") -> { solved=false, strikes=0, balls=1 }
+// TODO: guess("321") -> { solved=false, strikes=1, balls=2 }
 TEST_F(BaseballTest, Guess_ReturnsSolvedWithThreeStrikes_WhenExactMatch) {
     Result result = game.guess("123");
     EXPECT_TRUE(result.solved);
@@ -30,4 +32,11 @@ TEST_F(BaseballTest, Guess_ReturnsTwoStrikes_WhenTwoPositionsMatch) {
     EXPECT_FALSE(result.solved);
     EXPECT_EQ(2, result.strikes);
     EXPECT_EQ(0, result.balls);
+}
+
+TEST_F(BaseballTest, Guess_ReturnsOneBall_WhenOneDigitExistsAtWrongPosition) {
+    Result result = game.guess("240");
+    EXPECT_FALSE(result.solved);
+    EXPECT_EQ(0, result.strikes);
+    EXPECT_EQ(1, result.balls);
 }
